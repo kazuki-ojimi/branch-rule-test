@@ -7,12 +7,13 @@ main ブランチを保護する Ruleset の設定内容と運用方針。各パ
 - 対象: `refs/heads/main`
 - enforcement: `active`
 - Bypass: なし
-- 有効ルール: `creation` / `deletion` / `non_fast_forward` / `pull_request`
+- 有効ルール: `creation` / `deletion` / `non_fast_forward` / `pull_request` / `required_status_checks`
 
 PR を merge するには以下を満たす必要がある:
 
 - 全てのレビューコメントが Resolve されていること
 - merge 方法は merge commit のみ
+- `commit-message-check` の status check が成功していること
 
 ## 運用方針
 
@@ -49,3 +50,14 @@ squash や rebase を許可しないのは、運用ブレを防ぎ「履歴の�
 ### Bypass actor を設定しない
 
 個人リポジトリでも Bypass を設定せず、自分も含めて PR 経由でのみ main を更新する。ルールの一貫性を優先。
+
+### `commit-message-check` を status check 必須に指定
+
+`.github/workflows/commit-message-check.yml` で `wagoid/commitlint-github-action` を実行し、PR 内の各コミットメッセージを [commitlint](https://commitlint.js.org/) で検証する。ルールはリポジトリルートの `.commitlintrc.json` で `@commitlint/config-conventional` を継承し、`defaultIgnores: false` で fixup / squash / merge 等の自動スキップを無効化している。これにより:
+
+- `fixup!` / `squash!` / `amend!` で始まるコミットは type-enum 違反として reject される
+- Conventional Commits 形式外の subject は header-format / type-empty 等で reject される
+
+`strict_required_status_checks_policy: false` で運用。最新 main を取り込み直してから再チェックは強制せず、PR ブランチの状態のままで status を判定する。
+
+- **チーム開発への変更ポイント**: 必要に応じて `strict_required_status_checks_policy` を `true` に上げ、main 取り込み後の再チェックを要求する
