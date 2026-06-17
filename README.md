@@ -21,4 +21,4 @@ CI 側では `.github/workflows/pre-commit.yml`（ファイル系）と `.github
 ## ドキュメント
 
 - [`RULESETS.md`](RULESETS.md) — GitHub Rulesets パラメータのリファレンス
-- [`main-branch-protection/`](main-branch-protection/) — main ブランチ保護 Ruleset の設定と運用方針
+- [`repo-setup/`](repo-setup/) — GitHub リポジトリ設定 + Ruleset を `gh api` ベースで適用するテンプレート
