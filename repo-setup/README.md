@@ -135,7 +135,7 @@ GitHub Rulesets は同じブランチに複数適用可能で、各ルールは 
   - [`branch-rulesets/main-protection.json`](branch-rulesets/main-protection.json) — main ブランチの保護（PR 必須 / merge commit のみ等。運用方針は [`docs/BRANCH-PROTECTION.md`](docs/BRANCH-PROTECTION.md)）
 - **optional (`--profile` 指定で適用)**
   - [`branch-rulesets/commit-message-check.json`](branch-rulesets/commit-message-check.json) — Conventional Commits + `fixup!` / `squash!` / `amend!` 禁止の commit メッセージ検証を必須化（運用方針は [`docs/COMMIT-MESSAGE-CHECK.md`](docs/COMMIT-MESSAGE-CHECK.md)）
-    - 対応サンプル Workflow: [`branch-rulesets/commit-message-check.sample-workflow.yml`](branch-rulesets/commit-message-check.sample-workflow.yml)（`wagoid/commitlint-github-action` ベース）
+    - 対応サンプル Workflow: [`branch-rulesets/commit-message-check.sample-workflow.yml`](branch-rulesets/commit-message-check.sample-workflow.yml)（シェルスクリプトベース、設定ファイル不要）
   - [`branch-rulesets/python.json`](branch-rulesets/python.json) — Python 用。`lint` / `test` を main の必須 status check として追加
     - 対応サンプル Workflow: [`branch-rulesets/python.sample-workflow.yml`](branch-rulesets/python.sample-workflow.yml) — **uv 前提**（`lint` Job = ruff format/check + pyright、`test` Job = pytest）
     - `pyproject.toml` / `.python-version` 等のフル雛形は別途 Python 用 Template Repository に配置する想定。`--template <owner>/python-template --profile python` で組み合わせて使う

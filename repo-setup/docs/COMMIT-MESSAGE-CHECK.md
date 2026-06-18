@@ -12,16 +12,16 @@
 
 ## ねらい
 
-PR の CI で **Conventional Commits 以外のコミット（`fixup!` / `squash!` / `amend!` 含む）を落とす** ことで、main に無駄なコミットを残さない運用に揃える。
-
-- `fixup!` / `squash!` / `amend!` で始まるコミットは type-enum 違反として reject される
-- Conventional Commits 形式外の subject は header-format / type-empty 等で reject される
+PR の CI で **`fixup!` / `squash!` / `amend!` で始まるコミットが PR に紛れ込むのを落とす** ことで、main に無駄なコミットを残さない運用に揃える。あわせて Conventional Commits 形式 (`<type>(<scope>)?!?: <subject>`) からの逸脱もチェックする。
 
 ## 対応 Workflow
 
-`../branch-rulesets/commit-message-check.sample-workflow.yml` を `.github/workflows/commit-message-check.yml` として配置する。`wagoid/commitlint-github-action` で PR 内の各コミットメッセージを [commitlint](https://commitlint.js.org/) で検証する。
+`../branch-rulesets/commit-message-check.sample-workflow.yml` を `.github/workflows/commit-message-check.yml` として配置する。`git log` の subject を正規表現で検証する shell スクリプトを `run:` に直接書く構成で、設定ファイルや外部 Action 依存は無い。
 
-commitlint のルール本体は適用先リポジトリの `.commitlintrc.json` に置く想定（`@commitlint/config-conventional` を継承し、`defaultIgnores: false` で fixup/squash/merge の自動スキップを無効化する）。
+検証内容:
+
+- `fixup!` / `squash!` / `amend!` で始まる subject を reject
+- Conventional Commits 形式（`<type>(<scope>)?!?: <subject>`、type は build/chore/ci/docs/feat/fix/perf/refactor/revert/style/test）から外れる subject を reject
 
 ## 設定値の補足
 
