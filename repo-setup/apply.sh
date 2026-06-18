@@ -101,6 +101,24 @@ for profile in ${PROFILES[@]+"${PROFILES[@]}"}; do
   fi
 done
 
+check_rulesets_api_access() {
+  local response
+  if response="$(gh api "repos/${TARGET}/rulesets" 2>&1)"; then
+    return 0
+  fi
+  if echo "$response" | grep -q "Upgrade to GitHub Pro"; then
+    cat >&2 <<EOF
+Error: Rulesets API is not available for ${TARGET}.
+       GitHub Free does not support rulesets on private repositories.
+       Either upgrade to GitHub Pro or make ${TARGET} public.
+EOF
+  else
+    echo "Error: failed to query rulesets API:" >&2
+    echo "$response" >&2
+  fi
+  exit 1
+}
+
 upsert_ruleset() {
   local name="$1"
   local json="$2"
@@ -256,6 +274,9 @@ for profile in ${PROFILES[@]+"${PROFILES[@]}"}; do
 done
 
 echo "--> 6/6 Rulesets"
+if $REPO_EXISTS; then
+  check_rulesets_api_access
+fi
 for name in "${SELECTED_RULESETS[@]}"; do
   apply_rulesets_in_file "${RULESETS_DIR}/${name}.json" "$name" "$REPO_EXISTS"
 done
