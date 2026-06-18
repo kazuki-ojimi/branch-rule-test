@@ -1,6 +1,6 @@
 # branch-rule-test
 
-GitHub Rulesets / Branch Protection と関連 CI 設定の検証用リポジトリ。
+GitHub Rulesets / Branch Protection と関連 CI 設定の検証用リポジトリです。
 
 ## セットアップ
 
